@@ -24,6 +24,30 @@
           "value": "该猜想若成立，则在任一给定模数下，对 Wythoff 阵列前两列各指定一个同余条件，总能找到同时满足两个条件的正整数行号。"
         }
       },
+      "review": {
+        "boundary_cases": "The first row is n = 1 and gives (1, 2) before reduction. The first modulus is m = 2. Row zero and moduli zero and one are outside the source range.",
+        "correspondence": {
+          "conclusion": "The natural cardinality of the coordinatewise residue image equals m squared. For m ≥ 2 this image is a subset of the finite product ZMod m × ZMod m, whose natural cardinality is m squared.",
+          "correspondence": "Real.goldenRatio is tau. The integer floor binding a denotes A_n, and the two subsequent floors give the first and second column values in the stated order. The target casts each into the same ZMod m, images the positive rows, and takes Set.ncard.",
+          "definitions": "OEIS uses tau = (1 + √5)/2 and A_n = floor(n tau). Its closed form and recurrence give T(n,1) = A_n + n − 1 and T(n,2) = 2A_n + n − 1. The two frozen nested floors yield those values on positive rows.",
+          "hypotheses": "The conjecture uses every modulus m ≥ 2, and the two coordinates at each point use a common positive row n. Lean uses naturals for both indices with 2 ≤ m and n ∈ Set.Ici 1.",
+          "reviewer": "site-review-anmKnmQ2ncQ_h0X9WJ-iHs7vW9ztXSm9rKP4KwDdV6g",
+          "scope": "The target asserts the positive cardinality equality from the dated conjecture. The parity and modulo-three lists are source examples. The pinned result adds modulus one and a separate existence conjunct, with credit to TrureTuring for the formal resolution.",
+          "source_statement": "Clark Kimberling’s 4 June 2025 comment on OEIS A035513, COMMENTS at HTML lines 274–306, asks for cardinality m² of the ordered pair image of columns 1 and 2 for every integer modulus m ≥ 2."
+        },
+        "dependencies": "The target imports Mathlib for Real.goldenRatio, integer floors, ZMod, Set.Ici, Set.image, and Set.ncard. The proof separately imports the fixed TrureTuring module.",
+        "domains": "The golden ratio and multiplication before flooring are real, floor values are integers, moduli and row indices are natural, and each ordered image point belongs to ZMod m × ZMod m.",
+        "evidence": {
+          "audit_sha256": "19147d0152c230cfa508d4461705a98ad241603ed446c1ea19d5f4d337634410",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2e3bc6437d8a64c3a1571df794a20d82a2c0ea030780b66d8ef6be547027d980"
+        },
+        "nonvacuity": "The domain contains row one for every admissible modulus, and the ambient product has m² elements. Exact cardinality therefore forces occurrence of every ordered pair.",
+        "preparer": "site-publication-bdf25c992dc787000fef38990d8dc0b577e4d5b4",
+        "reviewer": "site-review-anmKnmQ2ncQ_h0X9WJ-iHs7vW9ztXSm9rKP4KwDdV6g",
+        "source_sha256": "359554c1768fbff2cd783bfeb1c199f3705499ec5fb95981b24e4889a37b0d28",
+        "target_digest": "7cbb8b7fa0aec5cfde09414942588fa69ab1ba73a8079ccc2112dbc112a4a035"
+      },
       "source": {
         "authors": [
           "Clark Kimberling"
@@ -34,7 +58,7 @@
         "revision": "bdf25c992dc787000fef38990d8dc0b577e4d5b4",
         "sha256": "359554c1768fbff2cd783bfeb1c199f3705499ec5fb95981b24e4889a37b0d28"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7cbb8b7fa0aec5cfde09414942588fa69ab1ba73a8079ccc2112dbc112a4a035"
     }
   }
