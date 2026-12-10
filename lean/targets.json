@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-142125-ECC8-KimberlingA035513WythoffColumnResiduePairs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\varphi=(1+\\sqrt{5})/2$. For each positive integer $n$, put $A_n=\\lfloor n\\varphi\\rfloor$. The first two entries of row $n$ of the Wythoff array are\n$$\nT(n,1)=\\lfloor A_n\\varphi\\rfloor,\\qquad\nT(n,2)=\\lfloor A_n\\varphi^2\\rfloor.\n$$\nIs it true that for every integer $m\\ge 2$ the set\n$$\n\\bigl\\{(T(n,1)\\bmod m,\\ T(n,2)\\bmod m):n=1,2,\\ldots\\bigr\\}\n$$\nhas cardinality $m^2$?",
+          "title": "Kimberling’s conjecture on residue pairs in the first two columns of the Wythoff array",
+          "value": "A proof guarantees a positive row satisfying any two prescribed congruences in the first two Wythoff columns at a common modulus."
+        },
+        "zh": {
+          "statement": "设 $\\varphi=(1+\\sqrt{5})/2$。对每个正整数 $n$，令 $A_n=\\lfloor n\\varphi\\rfloor$。Wythoff 阵列第 $n$ 行的前两项为\n$$\nT(n,1)=\\lfloor A_n\\varphi\\rfloor,\\qquad\nT(n,2)=\\lfloor A_n\\varphi^2\\rfloor.\n$$\n是否对每个整数 $m\\ge 2$，集合\n$$\n\\bigl\\{(T(n,1)\\bmod m,\\ T(n,2)\\bmod m):n=1,2,\\ldots\\bigr\\}\n$$\n的基数都是 $m^2$？",
+          "title": "Kimberling 关于 Wythoff 阵列前两列剩余类对的猜想",
+          "value": "该猜想若成立，则在任一给定模数下，对 Wythoff 阵列前两列各指定一个同余条件，总能找到同时满足两个条件的正整数行号。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Clark Kimberling"
+        ],
+        "locator": "COMMENTS, Clark Kimberling’s 4 June 2025 contribution, final sentence. “Conjecture: If m >= 2, then {(T(n,1), T(n,2)) mod m} has cardinality m^2.”",
+        "path": "README.md",
+        "prior_credit": "Clark Kimberling stated the conjecture in OEIS A035513 on 4 June 2025, after listing the residue classes for moduli 2 and 3. The fixed TrureTuring declaration proves the cardinality equality and also supplies a positive row for each residue pair for every positive modulus.\n\nClark Kimberling 在 OEIS A035513 中列举模 2 和模 3 的剩余类后，于 2025 年 6 月 4 日提出该猜想。TrureTuring 的固定声明对所有正整数模数证明了基数等式，并为每一对剩余类给出一个正整数行号。",
+        "revision": "bdf25c992dc787000fef38990d8dc0b577e4d5b4",
+        "sha256": "359554c1768fbff2cd783bfeb1c199f3705499ec5fb95981b24e4889a37b0d28"
+      },
+      "state": "preparing",
+      "target_digest": "7cbb8b7fa0aec5cfde09414942588fa69ab1ba73a8079ccc2112dbc112a4a035"
+    }
+  }
 }
