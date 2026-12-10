@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For n = 1, 1 < tau < 2 yields A_1 = 1. The set Set.Ici 1 excludes n = 0 and has no upper bound.",
+      "clause": "positive-rows-and-lower-wythoff-values",
+      "conclusion": "For every eligible row, the map binds the integer a to the same floor A_n used in the two manuscript column formulas.",
+      "definitions": "Tau from the FORMULA section is Real.goldenRatio. Casting n to ℝ before multiplication and taking an integer floor defines the lower Wythoff value A_n.",
+      "dependencies": "The Lean fragment uses the Mathlib real golden ratio, the natural-to-real cast, and the integer-valued floor notation.",
+      "hypotheses": "The row condition is 1 ≤ n, applied to each image point. The definition of the lower Wythoff value has no modulus-specific condition.",
+      "nonvacuity": "The domain contains n = 1 and every larger natural number, which yields an actual lower Wythoff value before either residue is formed.",
+      "quantifiers": "The original examples use the positive integers as rows. The Lean map takes n : ℕ and its image domain Set.Ici 1 supplies precisely those rows.",
+      "scope_and_credit": "The lower Wythoff value is part of the array definition in OEIS FORMULA lines 406–408. Kimberling’s 2025 claim concerns the two ensuing column reductions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest row has A_1 = 1 and T(1,1) = 1, T(1,2) = 2, as in the first source example line 426.",
+      "clause": "first-and-second-wythoff-columns",
+      "conclusion": "The first component is the floor with φ and the second the floor with φ². The ordered Lean pair implements exactly these two entries before reduction.",
+      "definitions": "For δ = nφ − A_n, positivity of n and irrationality give 0 < δ < 1. From 1/φ = φ − 1, A_nφ = A_n + n − δ/φ, so its floor is A_n + n − 1. From φ² = φ + 1, the second floor is 2A_n + n − 1. These are the source Fibonacci closed form at k = 1 and k = 2.",
+      "dependencies": "The identification uses the Fibonacci values F_1 = F_2 = 1 and F_3 = 2 and the quadratic and irrationality properties of the real golden ratio.",
+      "hypotheses": "The definition comparison uses n ≥ 1 and the usual real golden ratio. Values in the source array are formed before their integer-to-ZMod casts.",
+      "nonvacuity": "Each expression is defined for every natural row in Set.Ici 1. The displayed first row verifies the column order and starting convention.",
+      "quantifiers": "The two formulas describe columns 1 and 2 at each common positive row n. Lean uses the same integer binding a in the two components.",
+      "scope_and_credit": "OEIS FORMULA credits Bottomley for the closed form and Mathar for the recurrence. The COMMENT of 14 November 2007 names columns 1 and 2 as AA and BA. The 2025 conjecture uses those same two columns.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least eligible modulus is 2, and 3 is also explicitly illustrated. Modulus 1 belongs to the stronger upstream statement, while the frozen guard starts at 2.",
+      "clause": "universal-modulus",
+      "conclusion": "For each m that satisfies the guard, the natural cardinality equality is the consequent of the implication in wishpool_target_prop.",
+      "definitions": "One m determines the quotient ZMod m for each coordinate and the cardinality bound m ^ 2. Column indices and the row index are independent of that modulus.",
+      "dependencies": "This clause uses natural-number order and the same natural modulus parameter in each ZMod expression.",
+      "hypotheses": "The comparison is inclusive at 2. Lean writes 2 ≤ m, the arithmetic reversal of the manuscript and source inequality m ≥ 2.",
+      "nonvacuity": "Modulus 2 satisfies the guard and yields a product of four possible ordered pairs. There are arbitrary larger admissible moduli.",
+      "quantifiers": "The source range is every integer modulus m ≥ 2. Since each such integer is a natural number, the Lean universal quantification ranges over precisely the admissible moduli after its implication guard.",
+      "scope_and_credit": "The universal range comes from Kimberling’s 4 June 2025 final sentence. The moduli 2 and 3 in the surrounding comment illustrate its scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the pair is (1, 2) before reduction, hence (1, 0) at m = 2 and (1, 2) at m = 3, in agreement with OEIS lines 282 and 298.",
+      "clause": "ordered-residue-image",
+      "conclusion": "The result of the map is the pair of column-one and column-two residues, in that order. The image collects all attained pairs and counts each pair once.",
+      "definitions": "Set.image of Set.Ici 1 forms the distinct ordered pairs of integer casts into ZMod m. Each cast represents the corresponding integer residue class modulo m.",
+      "dependencies": "Mathlib supplies the integer cast to ZMod m, the ordered product, the inclusive interval Set.Ici, and the set image.",
+      "hypotheses": "The input rows are exactly positive naturals and m is at least two. The construction uses a common modulus for the two coordinates.",
+      "nonvacuity": "Row one already supplies an image element at every eligible modulus. Other rows may repeat a pair, as is permitted by the set definition.",
+      "quantifiers": "For a fixed admissible m, the set runs over all n ≥ 1. Each point uses the same n in both coordinates and the same m in both reductions.",
+      "scope_and_credit": "OEIS lines 276–306 specify rowwise ordered pairs, exemplified by the two lists of residue classes. The diagonal read order in the entry title is bibliographic context.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 2 the right side is 4, and at m = 3 it is 9, matching the two lists preceding the conjecture.",
+      "clause": "cardinality-equality",
+      "conclusion": "The equality .ncard = m ^ 2 is the full positive conjecture. A proof of wishpool_target_prop establishes the cardinality asserted in the comment.",
+      "definitions": "Set.ncard gives the natural cardinality of the image. The ambient ordered product has m² elements for an admissible m, so the image is finite.",
+      "dependencies": "The target uses Set.ncard and natural exponentiation. The fixed upstream result at lines 32–34 supplies this equality for 1 ≤ m, which follows from 2 ≤ m.",
+      "hypotheses": "The modulus guard guarantees a positive finite cyclic quotient. The set argument uses only rows n ≥ 1 and only columns 1 and 2.",
+      "nonvacuity": "The image has a member from n = 1, and the required cardinality m² is positive for every admissible m.",
+      "quantifiers": "The stated equality is universal in m with m ≥ 2. Its left side is the set of pairs attained as n ranges independently over all positive rows for each m.",
+      "scope_and_credit": "Kimberling stated the conjecture in OEIS A035513. TrureTuring subsequently furnished the fixed formal result, with its first conjunct covering the entire target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For m = 2 the product consists of the four ordered pairs of zero and one. Residue zero is a valid coordinate and the witnessing row is positive.",
+      "clause": "coordinatewise-reduction-and-coverage",
+      "conclusion": "A finite subset of an m²-element product has cardinality m² exactly when it is the full product. Full image membership gives existence of an eligible row for any pair.",
+      "definitions": "The residue image is a subset of the finite ordered product of two copies of ZMod m. Integer quotient classes correspond to the two coordinatewise reductions.",
+      "dependencies": "The equivalence uses the cardinality of ZMod m for m > 0, finite product cardinality, and equality of a finite subset with its ambient set when the cardinalities agree.",
+      "hypotheses": "Both components are taken modulo the fixed m, whose positivity makes the ambient product finite with cardinality m².",
+      "nonvacuity": "The product contains the zero pair and all other ordered pairs of residues. The occurrence of the zero pair itself is a substantive instance of coverage.",
+      "quantifiers": "The equivalent coverage reading says that for each m ≥ 2 and each ordered pair of residues, some positive row attains that pair.",
+      "scope_and_credit": "The coverage wording is the frozen manuscript’s equivalent reading of Kimberling’s cardinality conjecture. The upstream second conjunct explicitly states row existence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2e3bc6437d8a64c3a1571df794a20d82a2c0ea030780b66d8ef6be547027d980",
+  "repository": "lean4human/L4H-20261210-142125-ECC8-KimberlingA035513WythoffColumnResiduePairs",
+  "reviewer_operation": "site-review-anmKnmQ2ncQ_h0X9WJ-iHs7vW9ztXSm9rKP4KwDdV6g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The full conjecture is the last sentence of Kimberling’s 4 June 2025 COMMENT (OEIS A035513 HTML line 306). The preceding lists (lines 276–304) fix positive rows and exemplify the two-coordinate reductions. FORMULA lines 406–408 and the column labels on lines 236–238 fix the underlying entries. The six anchored clauses cover the row and golden-ratio definitions, both column values, the exact modulus range, the ordered residue image, the cardinality equality, and the finite-product reading of coverage. Both decoded languages carry these same conditions and the frozen proposition has the conjecture’s positive direction.",
+  "source_digest": "359554c1768fbff2cd783bfeb1c199f3705499ec5fb95981b24e4889a37b0d28",
+  "target_id": "proposition"
+}
