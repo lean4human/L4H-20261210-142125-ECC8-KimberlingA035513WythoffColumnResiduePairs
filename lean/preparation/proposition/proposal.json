@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\varphi=(1+\\sqrt{5})/2$. For each positive integer $n$, put $A_n=\\lfloor n\\varphi\\rfloor$.",
+      "id": "positive-rows-and-lower-wythoff-values",
+      "lean_fragment": "((Set.Ici 1).image (fun n : ℕ =>\n      let a : ℤ := ⌊(n : ℝ) * Real.goldenRatio⌋",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nT(n,1)=\\lfloor A_n\\varphi\\rfloor,\\qquad\nT(n,2)=\\lfloor A_n\\varphi^2\\rfloor.\n$$",
+      "id": "first-and-second-wythoff-columns",
+      "lean_fragment": "((⌊(a : ℝ) * Real.goldenRatio⌋ : ZMod m),\n        (⌊(a : ℝ) * Real.goldenRatio ^ 2⌋ : ZMod m))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every integer $m\\ge 2$ the set",
+      "id": "universal-modulus",
+      "lean_fragment": "∀ m : ℕ, 2 ≤ m →\n    ((Set.Ici 1).image",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\bigl\\{(T(n,1)\\bmod m,\\ T(n,2)\\bmod m):n=1,2,\\ldots\\bigr\\}\n$$",
+      "id": "ordered-residue-image",
+      "lean_fragment": "((Set.Ici 1).image (fun n : ℕ =>\n      let a : ℤ := ⌊(n : ℝ) * Real.goldenRatio⌋\n      ((⌊(a : ℝ) * Real.goldenRatio⌋ : ZMod m),\n        (⌊(a : ℝ) * Real.goldenRatio ^ 2⌋ : ZMod m))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\bigl\\{(T(n,1)\\bmod m,\\ T(n,2)\\bmod m):n=1,2,\\ldots\\bigr\\}\n$$\nhas cardinality $m^2$?",
+      "id": "cardinality-equality",
+      "lean_fragment": "((Set.Ici 1).image (fun n : ℕ =>\n      let a : ℤ := ⌊(n : ℝ) * Real.goldenRatio⌋\n      ((⌊(a : ℝ) * Real.goldenRatio⌋ : ZMod m),\n        (⌊(a : ℝ) * Real.goldenRatio ^ 2⌋ : ZMod m)))).ncard = m ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Reduction modulo $m$ is coordinatewise. The set lies in $(\\mathbb{Z}/m\\mathbb{Z})^2$, so the stated cardinality is equivalent to every ordered pair of residue classes occurring in some positive row.",
+      "id": "coordinatewise-reduction-and-coverage",
+      "lean_fragment": "((Set.Ici 1).image (fun n : ℕ =>\n      let a : ℤ := ⌊(n : ℝ) * Real.goldenRatio⌋\n      ((⌊(a : ℝ) * Real.goldenRatio⌋ : ZMod m),\n        (⌊(a : ℝ) * Real.goldenRatio ^ 2⌋ : ZMod m)))).ncard = m ^ 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bdf25c992dc787000fef38990d8dc0b577e4d5b4",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the exact cardinality of the image of positive rows under the first two Wythoff columns reduced modulo one common modulus.",
+      "credit": "Clark Kimberling proposed the conjecture on 4 June 2025 in OEIS A035513. The fixed TrureTuring result proves the cardinality equality and gives positive-row witnesses.",
+      "motivation": "The conjecture generalizes the four parity classes and nine classes modulo three in Kimberling’s comment to every common integer modulus at least two.",
+      "statement": "Let $\\varphi=(1+\\sqrt{5})/2$. For each positive integer $n$, put $A_n=\\lfloor n\\varphi\\rfloor$. The first two entries of row $n$ of the Wythoff array are\n$$\nT(n,1)=\\lfloor A_n\\varphi\\rfloor,\\qquad\nT(n,2)=\\lfloor A_n\\varphi^2\\rfloor.\n$$\nIs it true that for every integer $m\\ge 2$ the set\n$$\n\\bigl\\{(T(n,1)\\bmod m,\\ T(n,2)\\bmod m):n=1,2,\\ldots\\bigr\\}\n$$\nhas cardinality $m^2$?",
+      "title": "Kimberling’s conjecture on residue pairs in the first two columns of the Wythoff array"
+    },
+    "zh": {
+      "contribution": "形式化目标用正整数行在前两列上的有序剩余类对构成像集，并逐个模数断言该像集的基数等于模数的平方。",
+      "credit": "Clark Kimberling 于 2025 年 6 月 4 日在 OEIS A035513 提出猜想。TrureTuring 的固定声明证明该等式，并给出各剩余类对的正整数行存在性。",
+      "motivation": "Kimberling 的评论列出模 2 的四类行号和模 3 的九类行号，并追问这一现象是否推广到任意大于或等于 2 的整数模数。",
+      "statement": "设 $\\varphi=(1+\\sqrt{5})/2$。对每个正整数 $n$，令 $A_n=\\lfloor n\\varphi\\rfloor$。Wythoff 阵列第 $n$ 行的前两项为\n$$\nT(n,1)=\\lfloor A_n\\varphi\\rfloor,\\qquad\nT(n,2)=\\lfloor A_n\\varphi^2\\rfloor.\n$$\n是否对每个整数 $m\\ge 2$，集合\n$$\n\\bigl\\{(T(n,1)\\bmod m,\\ T(n,2)\\bmod m):n=1,2,\\ldots\\bigr\\}\n$$\n的基数都是 $m^2$？",
+      "title": "Kimberling 关于 Wythoff 阵列前两列剩余类对的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-142125-ECC8-KimberlingA035513WythoffColumnResiduePairs",
+  "review_scope": {
+    "boundary_cases": "The first row is n = 1 and gives (1, 2) before reduction. The first modulus is m = 2. Row zero and moduli zero and one are outside the source range.",
+    "correspondence": {
+      "conclusion": "The natural cardinality of the coordinatewise residue image equals m squared. For m ≥ 2 this image is a subset of the finite product ZMod m × ZMod m, whose natural cardinality is m squared.",
+      "correspondence": "Real.goldenRatio is tau. The integer floor binding a denotes A_n, and the two subsequent floors give the first and second column values in the stated order. The target casts each into the same ZMod m, images the positive rows, and takes Set.ncard.",
+      "definitions": "OEIS uses tau = (1 + √5)/2 and A_n = floor(n tau). Its closed form and recurrence give T(n,1) = A_n + n − 1 and T(n,2) = 2A_n + n − 1. The two frozen nested floors yield those values on positive rows.",
+      "hypotheses": "The conjecture uses every modulus m ≥ 2, and the two coordinates at each point use a common positive row n. Lean uses naturals for both indices with 2 ≤ m and n ∈ Set.Ici 1.",
+      "reviewer": "site-review-anmKnmQ2ncQ_h0X9WJ-iHs7vW9ztXSm9rKP4KwDdV6g",
+      "scope": "The target asserts the positive cardinality equality from the dated conjecture. The parity and modulo-three lists are source examples. The pinned result adds modulus one and a separate existence conjunct, with credit to TrureTuring for the formal resolution.",
+      "source_statement": "Clark Kimberling’s 4 June 2025 comment on OEIS A035513, COMMENTS at HTML lines 274–306, asks for cardinality m² of the ordered pair image of columns 1 and 2 for every integer modulus m ≥ 2."
+    },
+    "dependencies": "The target imports Mathlib for Real.goldenRatio, integer floors, ZMod, Set.Ici, Set.image, and Set.ncard. The proof separately imports the fixed TrureTuring module.",
+    "domains": "The golden ratio and multiplication before flooring are real, floor values are integers, moduli and row indices are natural, and each ordered image point belongs to ZMod m × ZMod m.",
+    "nonvacuity": "The domain contains row one for every admissible modulus, and the ambient product has m² elements. Exact cardinality therefore forces occurrence of every ordered pair.",
+    "preparer": "site-publication-bdf25c992dc787000fef38990d8dc0b577e4d5b4",
+    "reviewer": "site-review-anmKnmQ2ncQ_h0X9WJ-iHs7vW9ztXSm9rKP4KwDdV6g",
+    "source_sha256": "359554c1768fbff2cd783bfeb1c199f3705499ec5fb95981b24e4889a37b0d28",
+    "target_digest": "7cbb8b7fa0aec5cfde09414942588fa69ab1ba73a8079ccc2112dbc112a4a035"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Clark Kimberling"
+    ],
+    "locator": "COMMENTS, Clark Kimberling’s 4 June 2025 contribution, final sentence. “Conjecture: If m >= 2, then {(T(n,1), T(n,2)) mod m} has cardinality m^2.”",
+    "path": "README.md",
+    "prior_credit": "Clark Kimberling stated the conjecture in OEIS A035513 on 4 June 2025, after listing the residue classes for moduli 2 and 3. The fixed TrureTuring declaration proves the cardinality equality and also supplies a positive row for each residue pair for every positive modulus.\n\nClark Kimberling 在 OEIS A035513 中列举模 2 和模 3 的剩余类后，于 2025 年 6 月 4 日提出该猜想。TrureTuring 的固定声明对所有正整数模数证明了基数等式，并为每一对剩余类给出一个正整数行号。",
+    "revision": "bdf25c992dc787000fef38990d8dc0b577e4d5b4",
+    "sha256": "359554c1768fbff2cd783bfeb1c199f3705499ec5fb95981b24e4889a37b0d28"
+  },
+  "source_digest": "359554c1768fbff2cd783bfeb1c199f3705499ec5fb95981b24e4889a37b0d28",
+  "sources": {
+    "README.md": {
+      "sha256": "359554c1768fbff2cd783bfeb1c199f3705499ec5fb95981b24e4889a37b0d28"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The first two Wythoff entries of positive rows yield exactly m squared residue pairs. -/\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 2 ≤ m →\n    ((Set.Ici 1).image (fun n : ℕ =>\n      let a : ℤ := ⌊(n : ℝ) * Real.goldenRatio⌋\n      ((⌊(a : ℝ) * Real.goldenRatio⌋ : ZMod m),\n        (⌊(a : ℝ) * Real.goldenRatio ^ 2⌋ : ZMod m)))).ncard = m ^ 2\n",
+    "state": "preparing",
+    "target_digest": "7cbb8b7fa0aec5cfde09414942588fa69ab1ba73a8079ccc2112dbc112a4a035"
+  },
+  "target_id": "proposition"
+}
